@@ -19,3 +19,6 @@ updates:
       timezone: "Etc/UTC"
     rebase-strategy: auto
     versioning-strategy: increase
+    ignore:
+      - dependency-name: conventional-changelog-conventionalcommits
+        update-types: ["version-update:semver-major"]
