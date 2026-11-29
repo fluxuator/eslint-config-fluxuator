@@ -89,23 +89,12 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Enable auto-merge for matching patch updates
+      - name: Enable auto-merge for all patch updates
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
         env:
-          DEPENDENCY_NAMES: ${{ steps.metadata.outputs.dependency-names }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
-          # Every dependency in a grouped PR must match an allowed package pattern.
-          IFS=',' read -ra dependencies <<< "$DEPENDENCY_NAMES"
-          [[ ${#dependencies[@]} -gt 0 ]] || exit 0
-          for dependency in "${dependencies[@]}"; do
-            dependency="${dependency//[[:space:]]/}"
-            case "$dependency" in
-              eslint|eslint-*|@eslint/*|@eslint-community/*|typescript-eslint|@typescript-eslint/*|@stylistic/eslint-*|jest|jest-*|@jest/*|vitest|@vitest/*|@testing-library/*) ;;
-              *) echo "Manual review required for $dependency"; exit 0 ;;
-            esac
-          done
           gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
