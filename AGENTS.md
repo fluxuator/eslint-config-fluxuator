@@ -12,7 +12,10 @@
 ## Development and releases
 
 - Use Node.js 24 or later (`.nvmrc` pins 26 locally). Use Corepack with the `packageManager` version in `package.json` and install with `pnpm install`.
-- The repo lints itself with its Node and Vitest configs. Run `pnpm lint`, `pnpm format:check`, `pnpm check-types`, and `pnpm test` after changes. Use `pnpm format:fix` to format and `pnpm test:unit` or `pnpm test:eslint` to target one test project. `make lint` and `make lint-staged` wrap the corresponding pnpm commands.
+- The repo lints itself with its Node and Vitest configs. Run `pnpm lint`, `pnpm format:check`, `pnpm check-types`,
+  `pnpm build:types`, and `pnpm test:cov` after changes. Use `pnpm test` for a quick run without coverage, or
+  `pnpm test:unit` and `pnpm test:eslint` to target one project. Use `pnpm format:fix` to format. `make lint` and
+  `make lint-staged` wrap the corresponding pnpm commands.
 - Keep published runtime entry points in JavaScript. `pnpm build:types` generates declarations in `dist/types`, and npm builds them again before packing the package.
 - `pnpm lint:config-inspector` opens the inspector. Validate changes to `eslint.config-inspector.ts` with `pnpm lint:config-inspector:build`, which builds into `public/`. The inspector composes the optional configs and uses Jest 30 settings without installing Jest.
 - Pre-commit runs `lint-staged` to fix staged JavaScript and TypeScript with ESLint and format other staged files with Prettier. The `commit-msg` hook uses `.commitlintrc.ts` to enforce Conventional Commits. GitHub releases use semantic-release on `main`. Follow `package.json#release.plugins` when choosing commit types and scopes because they affect versioning, including patch releases for `chore(deps)`.
