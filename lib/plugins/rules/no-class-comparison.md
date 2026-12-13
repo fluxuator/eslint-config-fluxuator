@@ -56,4 +56,4 @@ The current list of ignored classes:
 
 ---
 
-[↩️ Back to the main page](../../../README.md#custom-rules)
+[Back to custom rules](../../../docs/CONFIGURATION.md#custom-rules)
