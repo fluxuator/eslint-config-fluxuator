@@ -1,7 +1,7 @@
 {
   "name": "eslint-config-fluxuator",
   "version": "0.0.0-development",
-  "description": "ESLint configuration",
+  "description": "Shareable ESLint flat configs for Node.js and React projects using JavaScript or TypeScript.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fluxuator/eslint-config-fluxuator.git"

@@ -20,3 +20,13 @@ Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projec
 
 - [4.x → 5.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v4-to-v5.md) — review changes to TypeScript imports and default ignores.
 - [3.x → 5.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v3-to-v5.md) — switch your ESLint config from CommonJS to ESM, then apply the 5.x changes.
+
+---
+
+<p align="center">If you find this project useful, consider buying me a cup of coffee.</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/H7E32CCQ6P">
+    <img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-A0441A?style=flat&amp;logo=kofi&amp;logoColor=white" height="28" alt="Buy me a coffee on Ko-fi" />
+  </a>
+</p>
