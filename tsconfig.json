@@ -10,5 +10,12 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": [".commitlintrc.ts", ".prettierrc.ts", "*.ts", "lib/**/*.spec.ts", "lib/**/*.eslint-spec.ts"]
+  "include": [
+    ".commitlintrc.ts",
+    ".prettierrc.ts",
+    "*.ts",
+    "lib/**/*.spec.ts",
+    "lib/**/*.eslint-spec.ts",
+    "tests/**/*.ts"
+  ]
 }
