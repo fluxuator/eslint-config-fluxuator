@@ -132,18 +132,18 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@eslint-react/eslint-plugin": "^5.30.0",
-    "@vitest/eslint-plugin": "^1.6.0",
-    "eslint": "^9.0.0 || ^10.0.0",
-    "eslint-config-prettier": "^10.1.0",
-    "eslint-plugin-jest": "^29.0.0",
-    "eslint-plugin-jsx-a11y-x": "^0.2.0",
-    "eslint-plugin-prettier": "^5.5.0",
-    "eslint-plugin-react-hooks": "^7.0.0",
-    "eslint-plugin-testing-library": "^7.0.0",
-    "prettier": "^3.0.0",
+    "@eslint-react/eslint-plugin": "^5",
+    "@vitest/eslint-plugin": "^1",
+    "eslint": "^10",
+    "eslint-config-prettier": "^10",
+    "eslint-plugin-jest": "^29",
+    "eslint-plugin-jsx-a11y-x": "^0.2",
+    "eslint-plugin-prettier": "^5",
+    "eslint-plugin-react-hooks": "^6 || ^7",
+    "eslint-plugin-testing-library": "^7",
+    "prettier": "^3",
     "typescript": "^5 || ^6",
-    "typescript-eslint": "^8.0.0"
+    "typescript-eslint": "^8.47.0"
   },
   "peerDependenciesMeta": {
     "@eslint-react/eslint-plugin": {
@@ -171,9 +171,6 @@
       "optional": true
     },
     "prettier": {
-      "optional": true
-    },
-    "react": {
       "optional": true
     },
     "typescript": {
