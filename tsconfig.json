@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "lib": ["es2024"],
+    "types": ["node", "vitest/globals"],
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  "include": [".commitlintrc.ts", ".prettierrc.ts", "*.ts", "lib/**/*.spec.ts", "lib/**/*.eslint-spec.ts"]
+}

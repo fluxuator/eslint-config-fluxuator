@@ -1,8 +1,8 @@
 # Saved dependencies will be configured with an exact version rather than using npm's default semver range operator
 saveExact: true
 
-minimumReleaseAge: 10080 # 7 days
-# Grandfather only the existing locked versions when adopting the 7-day policy.
+minimumReleaseAge: 20160 # 14 days
+# Grandfather only the existing locked versions when adopting the 14-day policy.
 minimumReleaseAgeExclude:
   - "@babel/generator@7.29.15"
   - "@babel/helper-string-parser@7.29.15"
@@ -31,6 +31,7 @@ minimumReleaseAgeExclude:
   - "electron-to-chromium@1.5.492"
   - "ignore@7.0.16"
   - "minimatch@11.0.9"
+  - "minimatch@11.0.10" # Security fix (GHSA-3924-r96c-gp9w). Remove age exception after 2026-12-14 UTC.
   - "node-releases@2.0.65"
   - "npm@11.21.3"
   - "npm@12.2.3"

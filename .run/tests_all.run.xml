@@ -5,7 +5,7 @@
     <scripts>
       <script value="test" />
     </scripts>
-    <arguments value="-- --verbose" />
+    <arguments value="--reporter verbose" />
     <node-interpreter value="project" />
     <envs />
     <method v="2" />

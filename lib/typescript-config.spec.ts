@@ -1,10 +1,10 @@
-import { ESLint } from 'eslint'
+import { ESLint, Linter } from 'eslint'
 import nodeConfig from 'eslint-config-fluxuator/node'
 import typedNodeConfig from 'eslint-config-fluxuator/node/typed'
 import reactConfig from 'eslint-config-fluxuator/react'
 import typedReactConfig from 'eslint-config-fluxuator/react/typed'
 
-async function getParserOptions(config, filePath) {
+async function getParserOptions(config: Linter.Config[], filePath: string) {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -13,7 +13,7 @@ async function getParserOptions(config, filePath) {
   return (await eslint.calculateConfigForFile(filePath)).languageOptions.parserOptions
 }
 
-async function lintTypeScriptWithoutTsconfig(config) {
+async function lintTypeScriptWithoutTsconfig(config: Linter.Config[]) {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,

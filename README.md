@@ -2,14 +2,24 @@
 
 This package includes the shareable [ESLint](https://eslint.org) configuration that I use in my projects.
 
+[![Build status](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml/badge.svg?branch=main)](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml)
+[![Latest release](https://img.shields.io/github/v/release/fluxuator/eslint-config-fluxuator)](https://github.com/fluxuator/eslint-config-fluxuator/releases/latest)
+[![ESLint](https://img.shields.io/badge/ESLint-9%20%7C%2010-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2024-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![ESM only](https://img.shields.io/badge/module-ESM%20only-F7DF1E?logo=javascript&logoColor=black)](https://nodejs.org/api/esm.html)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5%20%7C%206-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Prettier](https://img.shields.io/badge/Prettier-3-F7B93E?logo=prettier&logoColor=black)](https://prettier.io)
+
 It was inspired by https://github.com/airbnb/javascript and https://github.com/facebook/create-react-app but less
 opinionated.
 
-## Installation (React app)
+Upgrading from 4.x? See the [migration guide for 5.x](docs/MIGRATION-v4-to-v5.md).
 
-NOTE: You can also create it in your home directory to enable it globally for all projects.
+## Installation
 
-NOTE: Since v[X] this package is pure ESM. Your own `eslint.config.js` needs to be loadable as an ES module —
+Requires Node.js >=24. Install this package from the public npm registry.
+
+This package is pure ESM. Your own `eslint.config.js` needs to be loadable as an ES module —
 either add `"type": "module"` to your project's `package.json`, or name the file `eslint.config.mjs`.
 
 ### React App
@@ -19,9 +29,10 @@ either add `"type": "module"` to your project's `package.json`, or name the file
 ```sh
 pnpm add -D eslint-config-fluxuator \
             "eslint@^9.0.0 || ^10.0.0" \
-              eslint-plugin-react@^7.37.0 eslint-plugin-react-hooks@^7.0.0 \
+            eslint-plugin-react@^7.37.0 eslint-plugin-react-hooks@^7.0.0 \
             typescript@^6 \
-              typescript-eslint@^8
+            typescript-eslint@^8 \
+            prettier@^3 eslint-config-prettier@^10 eslint-plugin-prettier@^5
 ```
 
 2. Create a file named `eslint.config.js` in the root folder of your project. `.` bundles the Node, React and
@@ -59,8 +70,6 @@ export default [
 }
 ```
 
-_NOTE: Requires [Prettier](#prettier) to be installed additionally_
-
 ### NodeJS App
 
 1. Install this package, ESLint and the necessary plugins
@@ -69,7 +78,8 @@ _NOTE: Requires [Prettier](#prettier) to be installed additionally_
 pnpm add -D eslint-config-fluxuator \
             "eslint@^9.0.0 || ^10.0.0" \
             typescript@^6 \
-              typescript-eslint@^8
+            typescript-eslint@^8 \
+            prettier@^3 eslint-config-prettier@^10 eslint-plugin-prettier@^5
 ```
 
 2. Create a file named `eslint.config.js` in the root folder of your project:
@@ -94,8 +104,6 @@ export default [
   },
 ]
 ```
-
-_NOTE: Requires [Prettier](#prettier) to be installed additionally_
 
 That's it!
 
@@ -142,7 +150,7 @@ export default [...fluxuatorConfig, ...jestConfig(jestPackageJson.version)]
 
 ### Vitest
 
-In case you are using ViteJS as app builder, it is recommended to use Vitest instead of Jest in your app.
+If you use Vitest for your tests, you can enable additional rules for it.
 This config also ships with optional Vitest rules for ESLint (based
 on [`@vitest/eslint-plugin`](https://github.com/vitest-dev/eslint-plugin-vitest))
 
@@ -164,7 +172,7 @@ export default [...fluxuatorConfig, ...vitestConfig]
 ### React Testing Library
 
 You can also charge your ESLint with additional power
-of [`eslint-plugin-testing-library`](https://github.com/testing-library/eslint-plugin-testing-library)) rules.
+of [`eslint-plugin-testing-library`](https://github.com/testing-library/eslint-plugin-testing-library) rules.
 
 ```sh
 pnpm add -D eslint-plugin-testing-library
@@ -202,10 +210,11 @@ export default [...fluxuatorConfig, ...prettierConfig]
 
 ### Accessibility Checks
 
-Some basic rules from the [eslint-plugin-jsx-a11y](https://github.com/evcohen/eslint-plugin-jsx-a11y) plugin are
-activated:
+Accessibility rules are an optional add-on. Install the plugin and spread the a11y config into your ESLint config array:
 
-If you want to enable even more accessibility rules, spread the a11y config into your ESLint config array:
+```sh
+pnpm add -D eslint-plugin-jsx-a11y
+```
 
 ```js
 import fluxuatorConfig from 'eslint-config-fluxuator'
@@ -253,3 +262,44 @@ The default export has these properties:
 - `onlyTypeScriptFiles` — glob matching only TypeScript extensions
 - `testFiles` — glob matching test files (`__tests__/**` and `*.spec.*`/`*.test.*`)
 - `prettierConfig` — the shared Prettier options object this config passes to `prettier/prettier`
+
+## Development
+
+```sh
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm format:check
+pnpm test
+pnpm test:unit
+pnpm test:eslint
+```
+
+Tests run with Vitest. The IDE run configurations in `.run/` use the same test projects.
+
+## Troubleshooting
+
+### ESLint Config Inspector
+
+Inspect the combined React, Node, Jest, Vitest, accessibility, Testing Library and Prettier configs locally:
+
+```sh
+pnpm lint:config-inspector
+```
+
+Build a static inspector into `public/` with `pnpm lint:config-inspector:build`.
+The inspector uses Jest 30 rule settings as an example; consumers should pass their installed Jest version to
+`jestConfig(version)`.
+
+### Agent guidance and skills
+
+Repository guidance lives in [AGENTS.md](AGENTS.md).
+Skills are provided by the agent's installed plugins; this repository does not bundle skills or depend on a
+private team marketplace.
+
+To register the optional Ponytail marketplace with Codex:
+
+```sh
+codex plugin marketplace add DietrichGebert/ponytail
+```
+
+Registering a marketplace does not install its plugins or skills.

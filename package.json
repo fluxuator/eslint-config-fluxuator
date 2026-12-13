@@ -16,22 +16,62 @@
     "eslint-config"
   ],
   "type": "module",
-  "main": "lib/index.js",
+  "main": "index.js",
   "files": [
-    "lib"
+    "index.js",
+    "config.js",
+    "dist/types",
+    "lib",
+    "!lib/**/*.spec.js",
+    "!lib/**/*.spec.ts",
+    "!lib/**/*.eslint-spec.ts",
+    "!lib/**/__fixtures__/**"
   ],
   "exports": {
-    ".": "./lib/index.js",
-    "./a11y": "./lib/a11y.js",
-    "./config": "./lib/config.js",
-    "./jest": "./lib/jest.js",
-    "./node": "./lib/node.js",
-    "./node/typed": "./lib/node.typed.js",
-    "./prettier": "./lib/prettier.js",
-    "./react": "./lib/react.js",
-    "./react/typed": "./lib/react.typed.js",
-    "./react-testing-library": "./lib/react-testing-library.js",
-    "./vitest": "./lib/vitest.js"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./a11y": {
+      "types": "./dist/types/lib/a11y.d.ts",
+      "default": "./lib/a11y.js"
+    },
+    "./config": {
+      "types": "./dist/types/config.d.ts",
+      "default": "./config.js"
+    },
+    "./jest": {
+      "types": "./dist/types/lib/jest.d.ts",
+      "default": "./lib/jest.js"
+    },
+    "./node": {
+      "types": "./dist/types/lib/node.d.ts",
+      "default": "./lib/node.js"
+    },
+    "./node/typed": {
+      "types": "./dist/types/lib/node.typed.d.ts",
+      "default": "./lib/node.typed.js"
+    },
+    "./prettier": {
+      "types": "./dist/types/lib/prettier.d.ts",
+      "default": "./lib/prettier.js"
+    },
+    "./react": {
+      "types": "./dist/types/lib/react.d.ts",
+      "default": "./lib/react.js"
+    },
+    "./react/typed": {
+      "types": "./dist/types/lib/react.typed.d.ts",
+      "default": "./lib/react.typed.js"
+    },
+    "./react-testing-library": {
+      "types": "./dist/types/lib/react-testing-library.d.ts",
+      "default": "./lib/react-testing-library.js"
+    },
+    "./vitest": {
+      "types": "./dist/types/lib/vitest.d.ts",
+      "default": "./lib/vitest.js"
+    }
   },
   "scripts": {
     "eslint": "eslint",
@@ -39,6 +79,9 @@
     "prettier": "prettier --ignore-unknown",
     "format:check": "pnpm prettier --check .",
     "format:fix": "pnpm prettier --write .",
+    "check-types": "tsc -p tsconfig.json",
+    "build:types": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json",
     "prepare": "husky",
     "release": "semantic-release",
     "release:dry-run": "./scripts/test-release.sh",
@@ -46,7 +89,10 @@
     "test:eslint": "vitest run --project ESLint",
     "test:unit": "vitest run --project UNIT",
     "test:watch": "vitest",
-    "test:cov": "vitest run --coverage"
+    "test:cov": "vitest run --coverage",
+    "lint:fix": "pnpm lint --fix",
+    "lint:config-inspector": "eslint-config-inspector --config eslint.config-inspector.ts",
+    "lint:config-inspector:build": "eslint-config-inspector --config eslint.config-inspector.ts build --outDir public"
   },
   "dependencies": {
     "@eslint/js": "10.0.1",
@@ -61,10 +107,13 @@
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
+    "@eslint/config-inspector": "3.1.1",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/github": "12.0.11",
     "@semantic-release/npm": "13.2.0",
     "@semantic-release/release-notes-generator": "14.1.1",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "conventional-changelog-conventionalcommits": "10.4.1",
     "eslint": "10.15.0",
@@ -76,12 +125,13 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-testing-library": "7.16.3",
     "husky": "9.1.7",
+    "jiti": "2.7.0",
     "lint-staged": "17.6.2",
     "prettier": "3.10.1",
     "semantic-release": "26.0.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@vitest/eslint-plugin": "^1.6.0",

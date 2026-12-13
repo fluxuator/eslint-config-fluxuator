@@ -1,3 +1,5 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'path'
 
@@ -78,11 +80,44 @@ describe('typescript.utils', () => {
           getTsConfig('invalid.json')
         }).toThrow("error TS5083: Cannot read file 'invalid.json'.")
       })
+
+      it('reports the TypeScript diagnostic when a config matches no inputs', () => {
+        expect(() => getTsConfig(path.join(cwd, 'tsconfig.no-inputs.json'))).toThrow(
+          'error TS18003: No inputs were found'
+        )
+      })
+
+      it.each(['the main config', 'an extended config'])('reports the filename for malformed JSON in %s', (source) => {
+        const dir = mkdtempSync(path.join(tmpdir(), 'fluxuator-tsconfig-'))
+        const invalidPath = path.join(dir, 'invalid.json')
+        const configPath = path.join(dir, 'tsconfig.json')
+
+        try {
+          writeFileSync(invalidPath, '{ "compilerOptions": { "strict": } }')
+          writeFileSync(configPath, JSON.stringify({ extends: './invalid.json' }))
+
+          expect(() => getTsConfig(source === 'the main config' ? invalidPath : configPath)).toThrow(
+            /invalid\.json.*error TS1109/
+          )
+        } finally {
+          rmSync(dir, { recursive: true, force: true })
+        }
+      })
     })
   })
 
   describe('normalizeAliasPaths', () => {
     const cwd = path.resolve(__dirname, '../__fixtures__')
+
+    it('preserves the absence of path mappings', () => {
+      expect(normalizeAliasPaths(cwd, undefined)).toBeUndefined()
+    })
+
+    it('skips empty mappings and keeps the first target for duplicate normalized aliases', () => {
+      expect(normalizeAliasPaths(cwd, { '#app/*': ['app/*'], '#app/': ['other/'], '#empty': [] })).toEqual({
+        '#app/': path.join(cwd, 'app/'),
+      })
+    })
 
     describe('should return the normalized path aliases', () => {
       const dataset = [

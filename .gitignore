@@ -13,3 +13,7 @@ node_modules/
 */**/.claude
 .superpowers
 docs/superpowers
+coverage/
+/dist/
+public/
+.pnpm-store/

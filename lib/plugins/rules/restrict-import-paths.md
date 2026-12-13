@@ -31,4 +31,4 @@ export default {
 
 ---
 
-[↩️ Back to the main page](../../README.md#custom-rules)
+[↩️ Back to the main page](../../../README.md#custom-rules)

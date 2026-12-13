@@ -1,4 +1,4 @@
 {
-  "*.js": "pnpm eslint --max-warnings=0 --fix --report-unused-disable-directives",
-  "!*.js": "pnpm prettier --write"
+  "*.{js,ts}": "pnpm eslint --max-warnings=0 --fix --report-unused-disable-directives",
+  "!*.{js,ts}": "pnpm prettier --write"
 }

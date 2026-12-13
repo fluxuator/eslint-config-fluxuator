@@ -26,6 +26,20 @@ ruleTester.run('restrict-import-paths: default config', restrictImportPathsRule,
   valid: [
     {
       ...defaultConfigCtx,
+      options: [{ useTsConfig: false }],
+      code: "import { foo } from '../foo';",
+    },
+    {
+      ...defaultConfigCtx,
+      filename: path.join(basePath, 'scripts/file.ts'),
+      code: "import { foo } from '#app/foo';",
+    },
+    {
+      ...defaultConfigCtx,
+      code: "import { foo } from '../../../outside';",
+    },
+    {
+      ...defaultConfigCtx,
       code: "import { foo } from '#app/foo';",
     },
     {

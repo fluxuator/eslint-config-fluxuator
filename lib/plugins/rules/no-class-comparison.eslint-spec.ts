@@ -27,6 +27,10 @@ ruleTester.run('no-class-comparison', noClassComparisonRule, {
   ],
   invalid: [
     {
+      code: 'class A extends B {}; class B extends A {}; const item = new A(); item == null;',
+      errors: ['Comparison operator "==" is not allowed here. Create and use `equals` class methods instead.'],
+    },
+    {
       code: 'const item = new library.Foo(); item > 1;',
       errors: [{ messageId: 'unexpected' }],
     },
