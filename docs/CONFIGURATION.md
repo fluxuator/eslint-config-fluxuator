@@ -127,14 +127,12 @@ This config also ships a small set of custom rules, in addition to the ones prov
 
 If you're writing your own flat config object and want it to respect the same ignore patterns and file globs
 this config uses internally, import them from `eslint-config-fluxuator/config` instead of hardcoding your own.
-`eslint-config-fluxuator/config` is a single default export (an object of primitives), not named exports —
-destructure it after importing:
+`eslint-config-fluxuator/config` exports `ignores`, `allSupportedFiles`, `onlyTypeScriptFiles`, and `prettierConfig`
+by name. The default object also includes `testFiles`.
 
 ```js
 import fluxuatorConfig from 'eslint-config-fluxuator'
-import configPrimitives from 'eslint-config-fluxuator/config'
-
-const { ignores, onlyTypeScriptFiles } = configPrimitives
+import { ignores, onlyTypeScriptFiles } from 'eslint-config-fluxuator/config'
 
 export default [
   ...fluxuatorConfig,

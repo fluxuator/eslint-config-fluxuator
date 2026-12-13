@@ -16,10 +16,8 @@
     "eslint-config"
   ],
   "type": "module",
-  "main": "index.js",
+  "main": "lib/index.js",
   "files": [
-    "index.js",
-    "config.js",
     "dist/types",
     "lib",
     "!lib/**/*.spec.js",
@@ -29,16 +27,16 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
-      "default": "./index.js"
+      "types": "./dist/types/lib/index.d.ts",
+      "default": "./lib/index.js"
     },
     "./a11y": {
       "types": "./dist/types/lib/a11y.d.ts",
       "default": "./lib/a11y.js"
     },
     "./config": {
-      "types": "./dist/types/config.d.ts",
-      "default": "./config.js"
+      "types": "./dist/types/lib/config.d.ts",
+      "default": "./lib/config.js"
     },
     "./jest": {
       "types": "./dist/types/lib/jest.d.ts",
