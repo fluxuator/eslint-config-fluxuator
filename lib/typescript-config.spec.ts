@@ -3,6 +3,7 @@ import nodeConfig from 'eslint-config-fluxuator/node'
 import typedNodeConfig from 'eslint-config-fluxuator/node/typed'
 import reactConfig from 'eslint-config-fluxuator/react'
 import typedReactConfig from 'eslint-config-fluxuator/react/typed'
+import assert from 'node:assert/strict'
 
 async function getParserOptions(config: Linter.Config[], filePath: string) {
   const eslint = new ESLint({
@@ -10,7 +11,11 @@ async function getParserOptions(config: Linter.Config[], filePath: string) {
     overrideConfigFile: true,
   })
 
-  return (await eslint.calculateConfigForFile(filePath)).languageOptions.parserOptions
+  const resolvedConfig = await eslint.calculateConfigForFile(filePath)
+
+  assert.ok(resolvedConfig, `Expected an ESLint config for ${filePath}`)
+
+  return resolvedConfig.languageOptions.parserOptions
 }
 
 async function lintTypeScriptWithoutTsconfig(config: Linter.Config[]) {
