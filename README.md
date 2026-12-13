@@ -1,6 +1,6 @@
 # eslint-config-fluxuator
 
-This package includes the shareable [ESLint](https://eslint.org) configuration that I use in my projects.
+Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projects using JavaScript or TypeScript.
 
 [![Build status](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml/badge.svg?branch=main)](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml)
 [![Latest release](https://img.shields.io/github/v/release/fluxuator/eslint-config-fluxuator)](https://github.com/fluxuator/eslint-config-fluxuator/releases/latest)
@@ -10,10 +10,8 @@ This package includes the shareable [ESLint](https://eslint.org) configuration t
 [![TypeScript](https://img.shields.io/badge/TypeScript-5%20%7C%206-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Prettier](https://img.shields.io/badge/Prettier-3-F7B93E?logo=prettier&logoColor=black)](https://prettier.io)
 
-It was inspired by https://github.com/airbnb/javascript and https://github.com/facebook/create-react-app but less
-opinionated.
-
-Upgrading from 4.x? See the [migration guide for 5.x](docs/MIGRATION-v4-to-v5.md).
+Upgrading from 4.x? See the [migration guide for 5.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v4-to-v5.md).
+Explore the latest release in the [online Config Inspector](https://www.shkodiak.com/eslint-config-fluxuator/).
 
 ## Installation
 
@@ -257,7 +255,7 @@ export default [
 
 The default export has these properties:
 
-- `ignores` — the default ignore patterns (`dist/`, `build/`, `node_modules/`, etc.)
+- `ignores` — the default ignore patterns (`dist/`, `build/`, `terraform/`, `node_modules/`, etc.)
 - `allSupportedFiles` — glob matching every supported JS/TS extension
 - `onlyTypeScriptFiles` — glob matching only TypeScript extensions
 - `testFiles` — glob matching test files (`__tests__/**` and `*.spec.*`/`*.test.*`)
@@ -267,14 +265,16 @@ The default export has these properties:
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm audit
 pnpm lint
 pnpm format:check
-pnpm test
-pnpm test:unit
-pnpm test:eslint
+pnpm check-types
+pnpm build:types
+pnpm test:cov
 ```
 
-Tests run with Vitest. The IDE run configurations in `.run/` use the same test projects.
+Use `pnpm test` to run Vitest without coverage, or `pnpm test:unit` and `pnpm test:eslint` to run one test project.
+The IDE run configurations in `.run/` use the same test projects.
 
 ## Troubleshooting
 
