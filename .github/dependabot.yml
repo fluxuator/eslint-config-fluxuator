@@ -19,6 +19,12 @@ updates:
       timezone: "Etc/UTC"
     rebase-strategy: auto
     versioning-strategy: increase
+    groups:
+      runtime-dependencies:
+        applies-to: version-updates
+        dependency-type: production
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       - dependency-name: conventional-changelog-conventionalcommits
         update-types: ["version-update:semver-major"]
