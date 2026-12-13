@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "jsx": "react-jsx",
+    "module": "nodenext",
+    "target": "es2022",
+    "types": []
+  },
+  "include": ["*.ts", "*.tsx"]
+}
