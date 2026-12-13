@@ -68,6 +68,9 @@ jobs:
       - name: Test with coverage thresholds
         run: pnpm test:cov
 
+      - name: Check pre-commit hook
+        run: pnpm exec sh scripts/check-pre-commit.sh
+
       - name: Release
         run: pnpm release
         env:

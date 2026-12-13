@@ -63,6 +63,9 @@ jobs:
       - name: Test with coverage thresholds
         run: pnpm test:cov
 
+      - name: Check pre-commit hook
+        run: pnpm exec sh scripts/check-pre-commit.sh
+
   dependabot-merge:
     name: Dependabot auto-merge
     if: >-
@@ -83,8 +86,12 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Enable auto-merge for all patch updates
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+      - name: Enable auto-merge for eligible updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          (steps.metadata.outputs.update-type == 'version-update:semver-minor' &&
+          steps.metadata.outputs.dependency-names == 'lint-staged' &&
+          steps.metadata.outputs.dependency-type == 'direct:development')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
