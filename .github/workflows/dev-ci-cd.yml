@@ -3,8 +3,6 @@ name: Development CI/CD
 on:
   workflow_dispatch:
   pull_request:
-  push:
-    branches: ["!main"]
 
 jobs:
   audit:
@@ -39,26 +37,11 @@ jobs:
         run: corepack enable
 
       - name: Setup NodeJs
-        id: node-setup
         uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Cache dependencies
-        id: cache-deps
-        uses: actions/cache@v6
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -66,8 +49,17 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Test
-        run: pnpm test
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Check types
+        run: pnpm check-types
+
+      - name: Build type declarations
+        run: pnpm build:types
+
+      - name: Test with coverage thresholds
+        run: pnpm test:cov
 
   dependabot-merge:
     name: Dependabot auto-merge
