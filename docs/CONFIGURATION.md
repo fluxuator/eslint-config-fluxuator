@@ -120,15 +120,15 @@ export default [...fluxuatorConfig, ...a11yConfig]
 
 This config also ships a small set of custom rules, in addition to the ones provided by third-party plugins.
 
-- [`fluxuator/no-class-comparison`](../lib/plugins/rules/no-class-comparison.md) — enabled by default in `.`, `./node` and `./react`. Disallows comparing class instances with comparison operators and suggests alternative ways to compare them (e.g. an `.equals()` method).
-- [`fluxuator/restrict-import-paths`](../lib/plugins/rules/restrict-import-paths.md) — registered but **not** enabled by default, and not currently exposed via a standalone export. Restricts import paths to a certain depth and suggests the aliased path instead (or vice versa), resolving path aliases from your project's `tsconfig.json`.
+- [`fluxuator/no-class-comparison`](../lib/plugins/rules/no-class-comparison.md) - enabled by default in `.`, `./node` and `./react`. Disallows comparing class instances with comparison operators and suggests alternative ways to compare them (e.g. an `.equals()` method).
+- [`fluxuator/restrict-import-paths`](../lib/plugins/rules/restrict-import-paths.md) - registered but **not** enabled by default, and not currently exposed via a standalone export. Restricts import paths to a certain depth and suggests the aliased path instead (or vice versa), resolving path aliases from your project's `tsconfig.json`.
 
 ## Shared config primitives
 
 If you're writing your own flat config object and want it to respect the same ignore patterns and file globs
 this config uses internally, import them from `eslint-config-fluxuator/config` instead of hardcoding your own.
 `eslint-config-fluxuator/config` exports `ignores`, `allSupportedFiles`, `onlyTypeScriptFiles`, and `prettierConfig`
-by name. The default object also includes `testFiles`.
+by name. It has no default export.
 
 ```js
 import fluxuatorConfig from 'eslint-config-fluxuator'
@@ -148,8 +148,7 @@ export default [
 
 The default export has these properties:
 
-- `ignores` — the default ignore patterns (`dist/`, `build/`, `terraform/`, `node_modules/`, etc.)
-- `allSupportedFiles` — glob matching every supported JS/TS extension
-- `onlyTypeScriptFiles` — glob matching only TypeScript extensions
-- `testFiles` — glob matching test files (`__tests__/**` and `*.spec.*`/`*.test.*`)
-- `prettierConfig` — the shared Prettier options object this config passes to `prettier/prettier`
+- `ignores` - the default ignore patterns (`dist/`, `build/`, `terraform/`, `node_modules/`, etc.)
+- `allSupportedFiles` - glob matching every supported JS/TS extension
+- `onlyTypeScriptFiles` - glob matching only TypeScript extensions
+- `prettierConfig` - the shared Prettier options object this config passes to `prettier/prettier`

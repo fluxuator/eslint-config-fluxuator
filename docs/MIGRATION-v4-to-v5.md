@@ -57,98 +57,130 @@ rules after Prettier, review your overrides for `@stylistic/semi`, `@stylistic/m
 are active, use `never` for `@stylistic/semi`, `none` as the multiline member delimiter, and turn off the two new
 newline rules.
 
-## Upgrading to 5.1: React and accessibility plugin swap
+## Upgrading to 5.1: plugin and rule sync with the reference config
 
-Version 5.1 replaces two peer plugins with their successors. It ships as a minor release, but it changes which rules
-run, so review the lists below before you upgrade.
+Version 5.1 syncs the React, accessibility, Node, and TypeScript rules with the reference config that FareAmt
+uses. Review the lists below before you upgrade. Three changes can break a project that consumes this package, so
+read the first section before you update.
 
-| Previous peer plugin     | Successor                     | Range     | Rule prefix     |
-| ------------------------ | ----------------------------- | --------- | --------------- |
-| `eslint-plugin-react`    | `@eslint-react/eslint-plugin` | `^5.30.0` | `react/` (kept) |
-| `eslint-plugin-jsx-a11y` | `eslint-plugin-jsx-a11y-x`    | `^0.2.0`  | `jsx-a11y-x/`   |
+### Breaking changes
 
-- `eslint-plugin-react-hooks` stays at `^7`. Hook rules still come only from that plugin.
-- `eslint-config-fluxuator/react/typed` is unchanged, except that one type-aware rule moved into it (see below).
-- The `react/` prefix is kept, so existing `react/*` disable comments still work for rules that still exist. Accessibility
-  disable comments must change from `jsx-a11y/` to `jsx-a11y-x/`.
-- The "unmet peer eslint" warning that `eslint-plugin-react@7.37.5` caused with ESLint 10 is gone, and the
-  `getFilename` workaround is no longer needed.
+- **ESLint 9 is no longer a supported peer.** The peer range is now `eslint@^10`. Projects on ESLint 9 must upgrade
+  ESLint first or stay on 5.0.
+- **The `./config` entry has no default export.** Use named imports instead. `testFiles` is no longer exported.
+
+  ```js
+  // 5.0
+  import sharedConfig from 'eslint-config-fluxuator/config'
+  // 5.1
+  import { ignores, onlyTypeScriptFiles, prettierConfig } from 'eslint-config-fluxuator/config'
+  ```
+
+- **Replacing peer plugins in a minor release changes behavior.** `eslint-plugin-react` is no longer loaded by this
+  package. Its React rules now come from `@eslint-react/eslint-plugin`. Any setup that relied on the old `react/*` rule
+  set must move to the new plugin. The maintainer is the only consumer of this package, which is why this ships as 5.1
+  and not 6.0.
+
+### Plugins
+
+| Peer plugin                 | Range                                          | Registration                                         |
+| --------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| `eslint-plugin-react`       | replaced by `@eslint-react/eslint-plugin` `^5` | `react`                                              |
+| `eslint-plugin-jsx-a11y`    | replaced by `eslint-plugin-jsx-a11y-x` `^0.2`  | `jsx-a11y`                                           |
+| `eslint-plugin-react-hooks` | `^6 \|\| ^7`                                   | `react-hooks`, unchanged                             |
+| `eslint-plugin-import-x`    | bundled                                        | `import`, rule IDs now `import/*` (was `import-x/*`) |
 
 ```sh
 pnpm remove eslint-plugin-react eslint-plugin-jsx-a11y
-pnpm add -D @eslint-react/eslint-plugin@^5.30.0 eslint-plugin-jsx-a11y-x@^0.2.0
+pnpm add -D @eslint-react/eslint-plugin@^5 eslint-plugin-jsx-a11y-x@^0.2
 ```
 
-Remove the old plugins only if nothing else in your project uses them. This package no longer loads them.
-
-> **Compatibility note.** Replacing peer plugins in a minor release changes behavior for anyone who still installs
-> `eslint-plugin-react` for this config. The React rules now come from `@eslint-react/eslint-plugin`, so a setup that
-> relied on the old `react/*` rule set must move to the new plugin. At the time of writing, the maintainer is the only
-> consumer of this package, which is why this shipped as 5.1.0 and not 6.0.0.
+Disable comments do not change for accessibility: `jsx-a11y/*` still works. Replace `import-x/*` disable comments with
+`import/*`. Remove the old plugins only if nothing else in your project uses them.
 
 ### Renamed rules
 
-| Previous rule                                  | New rule                                                                      | Behavior change                                             |
-| ---------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `react/jsx-key`                                | `react/no-missing-key`                                                        | Enabled by the preset at `error`.                           |
-| `react/jsx-no-target-blank`                    | `react/dom-no-unsafe-target-blank`                                            | `enforceDynamicLinks` option removed.                       |
-| `react/no-danger`                              | `react/dom-no-dangerously-set-innerhtml`                                      |                                                             |
-| `react/no-danger-with-children`                | `react/dom-no-dangerously-set-innerhtml-with-children`                        |                                                             |
-| `react/no-find-dom-node`                       | `react/dom-no-find-dom-node`                                                  |                                                             |
-| `react/no-render-return-value`                 | `react/dom-no-render-return-value`                                            |                                                             |
-| `react/style-prop-object`                      | `react/dom-no-string-style-prop`                                              |                                                             |
-| `react/void-dom-elements-no-children`          | `react/dom-no-void-elements-with-children`                                    |                                                             |
-| `react/button-has-type`                        | `react/dom-no-missing-button-type`                                            | `button`, `submit`, and `reset` options removed.            |
-| `react/no-unknown-property`                    | `react/dom-no-unknown-property`                                               |                                                             |
-| `react/no-children-prop`                       | `react/jsx-no-children-prop`                                                  |                                                             |
-| `react/no-did-update-set-state`                | `react/no-set-state-in-component-did-update`                                  |                                                             |
-| `react/no-will-update-set-state`               | `react/no-set-state-in-component-will-update`                                 |                                                             |
-| `react/no-unused-prop-types`                   | `react/no-unused-props`                                                       | Type-aware. Moved to `eslint-config-fluxuator/react/typed`. |
-| `react/no-deprecated`                          | `react/no-component-will-mount`, `-will-receive-props`, `-will-update`        | Split per lifecycle method.                                 |
-| `react/no-unsafe`                              | `react/no-unsafe-component-will-mount`, `-will-receive-props`, `-will-update` | Split per lifecycle method.                                 |
-| `jsx-a11y/*` (every rule this package enables) | `jsx-a11y-x/*` with the same names                                            |                                                             |
+React rules now use the `@eslint-react` names. Rules that were renamed to `@stylistic` are listed separately.
+
+| Previous rule                         | New rule                                                                      |
+| ------------------------------------- | ----------------------------------------------------------------------------- |
+| `react/button-has-type`               | `react/dom-no-missing-button-type`                                            |
+| `react/jsx-no-target-blank`           | `react/dom-no-unsafe-target-blank`                                            |
+| `react/no-children-prop`              | `react/jsx-no-children-prop`                                                  |
+| `react/no-danger`                     | `react/dom-no-dangerously-set-innerhtml`                                      |
+| `react/no-danger-with-children`       | `react/dom-no-dangerously-set-innerhtml-with-children`                        |
+| `react/no-deprecated`                 | `react/no-component-will-mount`, `-will-receive-props`, `-will-update`        |
+| `react/no-did-update-set-state`       | `react/no-set-state-in-component-did-update`                                  |
+| `react/no-will-update-set-state`      | `react/no-set-state-in-component-will-update`                                 |
+| `react/no-find-dom-node`              | `react/dom-no-find-dom-node`                                                  |
+| `react/no-render-return-value`        | `react/dom-no-render-return-value`                                            |
+| `react/no-unknown-property`           | `react/dom-no-unknown-property`                                               |
+| `react/no-unsafe`                     | `react/no-unsafe-component-will-mount`, `-will-receive-props`, `-will-update` |
+| `react/prefer-es6-class`              | `react/no-class-component`                                                    |
+| `react/style-prop-object`             | `react/dom-no-string-style-prop`                                              |
+| `react/void-dom-elements-no-children` | `react/dom-no-void-elements-with-children`                                    |
+| `react/jsx-curly-brace-presence`      | `@stylistic/jsx-curly-brace-presence`                                         |
+| `react/jsx-pascal-case`               | `@stylistic/jsx-pascal-case`                                                  |
+| `react/self-closing-comp`             | `@stylistic/jsx-self-closing-comp`                                            |
+| `no-native-reassign` (ESLint core)    | `no-object-constructor` (ESLint core, reference name)                         |
+| `no-new-object` (ESLint core)         | `no-object-constructor` (ESLint core, reference name)                         |
 
 ### Removed rules
 
-These rules have no counterpart in `@eslint-react/eslint-plugin` or `eslint-plugin-jsx-a11y-x`. They are no longer
-enabled by this package. Formatting rules are covered by Prettier. Undefined JSX identifiers are covered by TypeScript.
+These rules have no successor in the reference config, so this package no longer enables them.
 
-- PropTypes rules: `react/prop-types`, `react/forbid-prop-types`, `react/forbid-foreign-prop-types`,
-  `react/default-props-match-prop-types`, `react/require-default-props`.
-- Formatting rules: `react/jsx-boolean-value`, `react/jsx-closing-bracket-location`, `react/jsx-closing-tag-location`,
-  `react/jsx-curly-brace-presence`, `react/jsx-curly-spacing`, `react/jsx-equals-spacing`,
-  `react/jsx-first-prop-new-line`, `react/jsx-indent`, `react/jsx-indent-props`, `react/jsx-max-props-per-line`,
-  `react/jsx-props-no-multi-spaces`, `react/jsx-sort-default-props`, `react/jsx-tag-spacing`,
-  `react/jsx-wrap-multilines`, `react/jsx-filename-extension`, `react/self-closing-comp`, `react/sort-comp`.
-- Other: `react/jsx-no-bind`, `react/jsx-no-duplicate-props`, `react/jsx-no-undef`, `react/jsx-pascal-case`,
-  `react/jsx-uses-react`, `react/jsx-uses-vars`, `react/display-name`, `react/no-is-mounted`,
-  `react/no-redundant-should-component-update`, `react/no-string-refs`, `react/no-this-in-sfc`, `react/no-typos`,
-  `react/no-unescaped-entities`, `react/prefer-es6-class`, `react/prefer-stateless-function`,
-  `react/react-in-jsx-scope`, `react/require-render-return`.
-- Accessibility: `jsx-a11y/label-has-for`, which is deprecated upstream.
+- PropTypes rules: `react/forbid-foreign-prop-types`, `react/require-default-props`, `react/prop-types`, `react/forbid-prop-types`,
+  `react/default-props-match-prop-types`, `react/no-unused-prop-types`.
+- Other React rules: `react/jsx-boolean-value`, `react/jsx-no-bind`, `react/jsx-no-duplicate-props`,
+  `react/jsx-no-undef`, `react/jsx-uses-vars`, `react/no-is-mounted`, `react/no-redundant-should-component-update`,
+  `react/no-string-refs`, `react/no-this-in-sfc`, `react/no-typos`, `react/no-unescaped-entities`,
+  `react/require-render-return`, `react/sort-comp`.
+- `class-methods-use-this` was enabled only for React files, with a list of lifecycle exceptions. It is removed.
 
 `react/no-unescaped-entities` is the one most likely to matter in practice. Unescaped characters in JSX text are no
 longer reported.
 
-### Behavior changes
+### Added rules
 
-- **Hook rules are unchanged.** `eslint-plugin-react-hooks` still reports `rules-of-hooks`, `exhaustive-deps`, and the
-  other hook rules. The preset's copies of those rules are excluded, so each violation is reported once.
-- **New rules from the preset.** `@eslint-react/eslint-plugin` recommended rules are enabled without an old
-  equivalent. Several are `error` level by default, such as `react/no-missing-key`, `react/no-nested-component-definitions`,
-  `react/no-create-ref`, and `react/dom-no-render`. Turn off any you do not want in your own config.
-- **Type-aware rule.** `react/no-unused-props` needs type information, so it runs only with
-  `eslint-config-fluxuator/react/typed`. Without that add-on it is off.
-- **Version detection.** The `react-x` settings use `version: 'detect'`. The old `getFilename` workaround is removed.
-- **JSX runtime.** The config no longer loads the `react/jsx-runtime` preset. No rule requires `React` in scope, so you
-  do not need `import React from 'react'` for JSX.
-- **Accessibility rules.** `eslint-plugin-jsx-a11y-x` is a 0.x package. Its recommended set matches the rules this
-  config enabled before. Edge cases may still differ from the original plugin.
+The reference config enables these rules, and this package does too. Several are `error` level, as in the reference.
 
-### Verify your setup
+- React: `react/no-missing-key`, `react/no-nested-component-definitions`, `react/no-create-ref`,
+  `react/jsx-no-key-after-spread`, `react/dom-no-render`, `react/use-state`, and the other rules listed in
+  `lib/rules/react.rules.js` and in the `@eslint-react` recommended preset.
+- Stylistic JSX: `@stylistic/jsx-shorthand-boolean`, `@stylistic/jsx-shorthand-fragment`, and the other
+  `@stylistic/jsx-*` rules in `lib/rules/react.rules.js`.
+- Node: `no-else-return` (with `allowElseIf`), `no-lonely-if`, `no-promise-executor-return`,
+  `no-unused-private-class-members`, `@stylistic/object-curly-spacing`, `@stylistic/array-bracket-spacing`.
+- `import/order` is set to `off`, as in the reference.
 
-```sh
-pnpm exec eslint .
-```
+### Severity changes
 
-Then search your code for `jsx-a11y/` disable comments and rename them to `jsx-a11y-x/`.
+- `react/jsx-no-comment-textnodes`, `react/no-direct-mutation-state`, and `react/no-access-state-in-setstate` are now
+  `error`, as in the reference.
+- `react-hooks/exhaustive-deps` now uses `additionalHooks` for `useUpdateEffect`, `useDeepCompareMemo`, and
+  `useDeepCompareEffect`.
+
+### Hooks
+
+`eslint-plugin-react-hooks` still reports the hook rules. The `@eslint-react` copies `react/rules-of-hooks`,
+`react/exhaustive-deps`, and `react/set-state-in-effect` are turned off, so each violation is reported once.
+
+### Type-aware add-on
+
+`eslint-config-fluxuator/react/typed` and `eslint-config-fluxuator/node/typed` now use the reference type-aware set:
+`@typescript-eslint/no-floating-promises`, `switch-exhaustiveness-check`, `no-unnecessary-condition`,
+`prefer-nullish-coalescing`, `prefer-optional-chain`, and `no-deprecated`, all `warn`. The typed add-on no longer
+spreads ESLint core recommended rules. The React add-on no longer adds `react/no-unused-props`.
+
+### Accessibility
+
+The enabled `jsx-a11y` rules did not change. The same 31 rules are active, and the plugin is now
+`eslint-plugin-jsx-a11y-x`. That package is a 0.x release, so edge cases can differ from `eslint-plugin-jsx-a11y`.
+
+### Other changes
+
+- The React Testing Library add-on no longer spreads the plugin's `flat/react` preset. Its rules come only from
+  `lib/rules/testing-library.rules.js`.
+- The Prettier config no longer turns on `@stylistic/list-style` (the reference does not).
+- The `react-x` settings use `version: 'detect'`, and the `getFilename` workaround is removed.
+- Coverage thresholds are unchanged.
