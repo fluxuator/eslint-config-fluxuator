@@ -1,6 +1,6 @@
 import { generateNotes } from '@semantic-release/release-notes-generator'
 
-import packageJson from './package.json' with { type: 'json' }
+import packageJson from '../package.json' with { type: 'json' }
 
 it('generates release notes with the configured Conventional Commits preset', async () => {
   const [, config] = packageJson.release.plugins.find(
