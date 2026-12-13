@@ -1,7 +1,12 @@
 import { ESLint } from 'eslint'
 import defaultConfig from 'eslint-config-fluxuator'
 import a11y from 'eslint-config-fluxuator/a11y'
-import sharedConfig from 'eslint-config-fluxuator/config'
+import sharedConfig, {
+  allSupportedFiles,
+  ignores,
+  onlyTypeScriptFiles,
+  prettierConfig,
+} from 'eslint-config-fluxuator/config'
 import jest from 'eslint-config-fluxuator/jest'
 import node from 'eslint-config-fluxuator/node'
 import prettier from 'eslint-config-fluxuator/prettier'
@@ -25,9 +30,14 @@ it.each([
 })
 
 it('exposes shared settings and the consumer Jest version', () => {
-  const { allSupportedFiles, ignores, onlyTypeScriptFiles, prettierConfig } = sharedConfig
-
   expect([allSupportedFiles, ignores, onlyTypeScriptFiles].every(Array.isArray)).toBe(true)
+  expect(sharedConfig).toEqual({
+    allSupportedFiles,
+    ignores,
+    onlyTypeScriptFiles,
+    prettierConfig,
+    testFiles: expect.any(Array),
+  })
   expect(prettierConfig.semi).toBe(false)
   expect(jest(30)[0].settings).toHaveProperty('jest.version', '30')
 })

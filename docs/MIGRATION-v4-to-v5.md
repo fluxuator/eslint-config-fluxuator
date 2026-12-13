@@ -10,8 +10,8 @@ pnpm exec eslint .
 
 ## Use the public entry points
 
-The public import paths are the same in 4.x and 5.x. Some files moved inside the package, so replace any references to
-its physical layout, such as `node_modules/eslint-config-fluxuator/lib/index.js`, with the public imports below.
+The public import paths are the same in 4.x and 5.x. If your config points directly into `node_modules`, switch to
+the public imports below so it works across changes to the package layout.
 
 | To load                                      | Import from                                                  |
 | -------------------------------------------- | ------------------------------------------------------------ |
@@ -21,7 +21,8 @@ its physical layout, such as `node_modules/eslint-config-fluxuator/lib/index.js`
 | Jest config factory                          | `eslint-config-fluxuator/jest`                               |
 
 Keep spreading the config arrays into your flat config. The Jest export still takes your installed Jest version, such
-as `jestConfig(30)`, and the `/config` export is still an object.
+as `jestConfig(30)`. Existing default imports from `/config` continue to work. Starting in 5.0.1, you can also
+[import shared settings by name](CONFIGURATION.md#shared-config-primitives).
 
 ## Keep explicit type imports if your project needs them
 
