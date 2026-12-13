@@ -22,6 +22,7 @@
 
 ## Agent workflow
 
+- If `.local/agent-guidance.md` exists, read it for checkout-specific maintenance instructions.
 - Default to `ponytail:ponytail` for implementation and refactoring when available. Use Caveman in full mode for agent communication when the skill is available. If a skill is unavailable, continue with concise communication. Skills come from installed agent plugins, with no repository-local skills or private marketplace requirements.
 - Run terminal commands through RTK when `rtk` is installed. Limit file reads, searches, command output, and explanations to what the task requires.
 - Prefer simple, minimal solutions. Preserve correctness, security, and necessary validation. Keep code, documentation, commit messages, and PR descriptions professional and readable.
