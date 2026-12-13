@@ -27,6 +27,6 @@ Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projec
 
 <p align="center">
   <a href="https://ko-fi.com/H7E32CCQ6P">
-    <img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-A0441A?style=flat&amp;logo=kofi&amp;logoColor=white" height="28" alt="Buy me a coffee on Ko-fi" />
+    <img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-334155?style=flat&amp;logo=kofi&amp;logoColor=white" height="28" alt="Buy me a coffee on Ko-fi" />
   </a>
 </p>
