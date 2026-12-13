@@ -8,6 +8,7 @@ pnpm format:check
 pnpm check-types
 pnpm build:types
 pnpm test:cov
+pnpm exec sh scripts/check-pre-commit.sh
 ```
 
 Use `pnpm test` to run Vitest without coverage, or `pnpm test:unit` and `pnpm test:eslint` to run one test project.
