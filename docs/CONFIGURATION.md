@@ -106,7 +106,7 @@ export default [...prettierConfig]
 Accessibility rules are an optional add-on. Install the plugin and spread the a11y config into your ESLint config array:
 
 ```sh
-pnpm add -D eslint-plugin-jsx-a11y
+pnpm add -D eslint-plugin-jsx-a11y-x
 ```
 
 ```js

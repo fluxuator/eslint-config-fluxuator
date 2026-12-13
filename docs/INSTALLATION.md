@@ -23,7 +23,7 @@ export default [...nodeConfig]
 Install the React plugins as well:
 
 ```sh
-pnpm add -D eslint-plugin-react@^7.37.0 eslint-plugin-react-hooks@^7.0.0
+pnpm add -D @eslint-react/eslint-plugin@^5.30.0 eslint-plugin-react-hooks@^7.0.0
 ```
 
 The root export is the React preset. It includes the shared Node.js rules, React rules, and Prettier.
