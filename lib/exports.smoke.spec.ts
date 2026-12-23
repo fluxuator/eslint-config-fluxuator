@@ -7,18 +7,18 @@
  * map (self-reference), so the map itself is covered too.
  */
 
+import defaultConfig from '@fluxuator/eslint-config'
+import a11yConfig from '@fluxuator/eslint-config/a11y'
+import { allSupportedFiles, ignores, onlyTypeScriptFiles, prettierConfig } from '@fluxuator/eslint-config/config'
+import createJestConfig from '@fluxuator/eslint-config/jest'
+import nodeConfig from '@fluxuator/eslint-config/node'
+import nodeTypedConfig from '@fluxuator/eslint-config/node/typed'
+import prettierEslintConfig from '@fluxuator/eslint-config/prettier'
+import reactConfig from '@fluxuator/eslint-config/react'
+import reactTypedConfig from '@fluxuator/eslint-config/react/typed'
+import reactTestingLibraryConfig from '@fluxuator/eslint-config/react-testing-library'
+import vitestConfig from '@fluxuator/eslint-config/vitest'
 import { ESLint, Linter } from 'eslint'
-import defaultConfig from 'eslint-config-fluxuator'
-import a11yConfig from 'eslint-config-fluxuator/a11y'
-import { allSupportedFiles, ignores, onlyTypeScriptFiles, prettierConfig } from 'eslint-config-fluxuator/config'
-import createJestConfig from 'eslint-config-fluxuator/jest'
-import nodeConfig from 'eslint-config-fluxuator/node'
-import nodeTypedConfig from 'eslint-config-fluxuator/node/typed'
-import prettierEslintConfig from 'eslint-config-fluxuator/prettier'
-import reactConfig from 'eslint-config-fluxuator/react'
-import reactTypedConfig from 'eslint-config-fluxuator/react/typed'
-import reactTestingLibraryConfig from 'eslint-config-fluxuator/react-testing-library'
-import vitestConfig from 'eslint-config-fluxuator/vitest'
 import path from 'node:path'
 
 const fixturesDir = path.resolve(import.meta.dirname, '__fixtures__/smoke')

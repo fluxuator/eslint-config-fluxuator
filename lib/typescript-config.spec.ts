@@ -1,8 +1,8 @@
+import nodeConfig from '@fluxuator/eslint-config/node'
+import typedNodeConfig from '@fluxuator/eslint-config/node/typed'
+import reactConfig from '@fluxuator/eslint-config/react'
+import typedReactConfig from '@fluxuator/eslint-config/react/typed'
 import { ESLint, Linter } from 'eslint'
-import nodeConfig from 'eslint-config-fluxuator/node'
-import typedNodeConfig from 'eslint-config-fluxuator/node/typed'
-import reactConfig from 'eslint-config-fluxuator/react'
-import typedReactConfig from 'eslint-config-fluxuator/react/typed'
 import assert from 'node:assert/strict'
 
 async function getParserOptions(config: Linter.Config[], filePath: string) {

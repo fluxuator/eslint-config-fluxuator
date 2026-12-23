@@ -1,4 +1,4 @@
-# eslint-config-fluxuator
+# @fluxuator/eslint-config
 
 Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projects using JavaScript or TypeScript.
 
@@ -18,6 +18,7 @@ Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projec
 
 ## Migrations
 
+- [5.x → 6.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v5-to-v6.md) — the package is now `@fluxuator/eslint-config`.
 - [4.x → 5.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v4-to-v5.md) — review changes to TypeScript imports and default ignores.
 - [3.x → 5.x](https://github.com/fluxuator/eslint-config-fluxuator/blob/main/docs/MIGRATION-v3-to-v5.md) — switch your ESLint config from CommonJS to ESM, then apply the 5.x changes.
 
