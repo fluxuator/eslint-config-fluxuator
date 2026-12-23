@@ -25,4 +25,3 @@ updates:
         dependency-type: production
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    ignore:
