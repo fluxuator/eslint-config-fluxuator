@@ -3,7 +3,7 @@
 Use Node.js 24 or later and ESLint 9 or 10. Install the package and the dependencies shared by the Node.js and React presets:
 
 ```sh
-pnpm add -D eslint-config-fluxuator 'eslint@^9.0.0 || ^10.0.0' \
+pnpm add -D @fluxuator/eslint-config 'eslint@^9.0.0 || ^10.0.0' \
   typescript@^6 typescript-eslint@^8 \
   prettier@^3 eslint-config-prettier@^10 eslint-plugin-prettier@^5
 ```
@@ -13,7 +13,7 @@ Use `eslint.config.mjs`, or use `eslint.config.js` if `package.json` sets `"type
 ## Node.js
 
 ```js
-import nodeConfig from 'eslint-config-fluxuator/node'
+import nodeConfig from '@fluxuator/eslint-config/node'
 
 export default [...nodeConfig]
 ```
@@ -29,7 +29,7 @@ pnpm add -D @eslint-react/eslint-plugin@^5.30.0 eslint-plugin-react-hooks@^7.0.0
 The root export is the React preset. It includes the shared Node.js rules, React rules, and Prettier.
 
 ```js
-import reactConfig from 'eslint-config-fluxuator'
+import reactConfig from '@fluxuator/eslint-config'
 
 export default [...reactConfig]
 ```

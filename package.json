@@ -1,5 +1,8 @@
 {
-  "name": "eslint-config-fluxuator",
+  "name": "@fluxuator/eslint-config",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.0.0-development",
   "description": "Shareable ESLint flat configs for Node.js and React projects using JavaScript or TypeScript.",
   "repository": {

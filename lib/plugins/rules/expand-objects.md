@@ -77,8 +77,8 @@ Add the rule after a base config. `allSupportedFiles` limits it to the files the
 _eslint.config.js_
 
 ```javascript
-import nodeConfig from 'eslint-config-fluxuator/node'
-import { allSupportedFiles } from 'eslint-config-fluxuator/config'
+import nodeConfig from '@fluxuator/eslint-config/node'
+import { allSupportedFiles } from '@fluxuator/eslint-config/config'
 
 export default [
   ...nodeConfig,
