@@ -9,12 +9,16 @@ const config = {
   languageOptions: { parser: tseslint.parser },
   plugins: { fluxuator: plugin },
   rules: { 'fluxuator/expand-objects': 'warn' },
-} as Linter.Config
+} satisfies Linter.Config
 
 const lintAndFormat = async (code: string) => {
   const { output } = new Linter().verifyAndFix(code, config, { filename: 'file.ts' })
 
-  return format(output, { parser: 'typescript', semi: false, singleQuote: true })
+  return format(output, {
+    parser: 'typescript',
+    semi: false,
+    singleQuote: true,
+  })
 }
 
 describe('expand-objects with Prettier', () => {
