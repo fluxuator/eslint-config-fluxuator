@@ -8,14 +8,17 @@ The rule is registered in the base configs but **off by default**, because it is
 
 The rule reports an object that starts its first property on the same line as the opening brace when at least one of these is true:
 
-| Case                                      | Limit                               |
-| ----------------------------------------- | ----------------------------------- |
-| Any object                                | Three or more properties            |
-| An object that is the value of a property | Two or more properties              |
-| An object with another object as a value  | The inner object has any properties |
-| A TypeScript type literal                 | Three or more members               |
+| Case                                              | Limit                               |
+| ------------------------------------------------- | ----------------------------------- |
+| Any object                                        | Three or more properties            |
+| An object that is the value of a property         | Two or more properties              |
+| An object with another object as a value          | The inner object has any properties |
+| An object on the third level of nesting or deeper | Any properties                      |
+| A TypeScript type literal                         | Three or more members               |
 
 Spread elements and methods count as properties.
+
+Nesting counts only objects that are direct values of each other. It starts again inside an array or a function call.
 
 Examples of **incorrect** code:
 
@@ -39,9 +42,17 @@ const config = {
 
 const point = { x: 1, y: 2 }
 
-const options = [{ value: 'light', label: 'Light' }]
+const items = [{ value: 'light', label: 'Light' }]
 
 const state = { items: {} }
+
+const options = {
+  suggestions: {
+    Foo: {
+      '==': 'Use Foo.equals()',
+    },
+  },
+}
 ```
 
 The rule ignores:

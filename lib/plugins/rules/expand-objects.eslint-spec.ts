@@ -16,6 +16,8 @@ ruleTester.run('expand-objects', expandObjectsRule, {
     { name: 'two properties', code: 'const a = { b: 1, c: 2 }' },
     { name: 'two properties inside an array', code: "const a = [{ value: 'b', label: 'c' }]" },
     { name: 'nested object with one property on an open object', code: 'const a = {\n b: { c: 1 } }' },
+    { name: 'empty object on the third level', code: 'const a = {\n b: {\n c: {} } }' },
+    { name: 'depth starts again inside a call', code: 'const a = {\n b: {\n c: d({ e: 1 }) } }' },
     { name: 'empty nested object', code: 'const a = { b: {} }' },
     { name: 'already expanded object', code: 'const a = {\n b: 1, c: 2, d: 3 }' },
     { name: 'destructuring pattern', code: 'const { a, b, c } = d' },
@@ -62,6 +64,12 @@ ruleTester.run('expand-objects', expandObjectsRule, {
       code: 'const a = { b: { c: 1, d: 2 } }',
       output: 'const a = {\n b: {\n c: 1, d: 2 } }',
       errors: [...errors, ...errors],
+    },
+    {
+      name: 'object with one property on the third level',
+      code: 'const a = {\n b: {\n c: { d: 1 } } }',
+      output: 'const a = {\n b: {\n c: {\n d: 1 } } }',
+      errors,
     },
     {
       name: 'comment after the brace is kept',

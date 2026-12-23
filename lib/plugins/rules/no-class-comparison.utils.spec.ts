@@ -17,7 +17,9 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '==',
           suggestions: {
-            '*': { '==': 'Use equal' },
+            '*': {
+              '==': 'Use equal',
+            },
           },
           expected: ' Use equal',
         },
@@ -25,7 +27,9 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '===',
           suggestions: {
-            '*': { '==': 'Use equal' },
+            '*': {
+              '==': 'Use equal',
+            },
           },
           expected: ' Create and use `equals` class methods instead.',
         },
@@ -33,7 +37,9 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '==',
           suggestions: {
-            Foo: { '==': 'Use Foo.equals()' },
+            Foo: {
+              '==': 'Use Foo.equals()',
+            },
           },
           classNames: ['Foo'],
           expected: ' Use Foo.equals()',
@@ -42,7 +48,9 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '!==',
           suggestions: {
-            Foo: { '!==': 'Use Foo.equals()' },
+            Foo: {
+              '!==': 'Use Foo.equals()',
+            },
           },
           classNames: ['Boo'],
           expected: ' Create and use `notEquals` class methods instead.',
@@ -53,8 +61,12 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '==',
           suggestions: {
-            B: { '==': 'Use B.equals()' },
-            C: { '==': 'Use C.equals()' },
+            B: {
+              '==': 'Use B.equals()',
+            },
+            C: {
+              '==': 'Use C.equals()',
+            },
           },
           classNames: ['A', 'B', 'C'],
           expected: ' Use B.equals()',

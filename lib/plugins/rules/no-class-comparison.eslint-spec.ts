@@ -39,7 +39,9 @@ ruleTester.run('no-class-comparison', noClassComparisonRule, {
       options: [
         {
           suggestions: {
-            Base: { '==': 'Use Base.equals().' },
+            Base: {
+              '==': 'Use Base.equals().',
+            },
           },
         },
       ],
@@ -54,8 +56,12 @@ ruleTester.run('no-class-comparison', noClassComparisonRule, {
       options: [
         {
           suggestions: {
-            Other: { '==': 'Wrong class.' },
-            Foo: { '==': 'Use Foo.equals().' },
+            Other: {
+              '==': 'Wrong class.',
+            },
+            Foo: {
+              '==': 'Use Foo.equals().',
+            },
           },
         },
       ],
