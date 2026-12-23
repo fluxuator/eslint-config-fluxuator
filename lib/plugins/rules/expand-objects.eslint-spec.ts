@@ -24,6 +24,14 @@ ruleTester.run('expand-objects', expandObjectsRule, {
     { name: 'type literal with two members', code: 'type A = { a: string; b: string }' },
     { name: 'interface', code: 'interface A { a: string; b: string; c: string }' },
     {
+      name: 'type of the only parameter',
+      code: 'function a(b: { c: string; d: string; e: string }) {}',
+    },
+    {
+      name: 'type of the only parameter in a function type',
+      code: 'type A = (b: { c: string; d: string; e: string }) => void',
+    },
+    {
       name: 'type of a destructured parameter',
       code: 'function a({ b, c, d }: { b: string; c: string; d: string }) {}',
     },
@@ -69,6 +77,12 @@ ruleTester.run('expand-objects', expandObjectsRule, {
       name: 'object with one property on the third level',
       code: 'const a = {\n b: {\n c: { d: 1 } } }',
       output: 'const a = {\n b: {\n c: {\n d: 1 } } }',
+      errors,
+    },
+    {
+      name: 'type of one of several parameters',
+      code: 'function a(b: { c: string; d: string; e: string }, f: number) {}',
+      output: 'function a(b: {\n c: string; d: string; e: string }, f: number) {}',
       errors,
     },
     {

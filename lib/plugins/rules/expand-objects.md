@@ -58,7 +58,7 @@ const options = {
 The rule ignores:
 
 - destructuring patterns, such as `const { a, b, c } = props`
-- the inline type of a destructured parameter, because Prettier collapses it again
+- the inline type of a destructured parameter or of a function's only parameter, because Prettier collapses it again
 - interfaces
 
 ## Automatic fix
