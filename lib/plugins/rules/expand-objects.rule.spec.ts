@@ -36,4 +36,14 @@ describe('expand-objects with Prettier', () => {
     await expect(lintAndFormat(formatted)).resolves.toBe(expected)
     expect(new Linter().verify(formatted, config, { filename: 'file.ts' })).toEqual([])
   })
+
+  it('should leave the type of the only parameter to Prettier', async () => {
+    const code = `function read(input: { state: string; count: number; failed: boolean }) {
+  return input
+}
+`
+
+    await expect(lintAndFormat(code)).resolves.toBe(code)
+    expect(new Linter().verify(code, config, { filename: 'file.ts' })).toEqual([])
+  })
 })
