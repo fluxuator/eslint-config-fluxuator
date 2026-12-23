@@ -31,10 +31,7 @@ jobs:
     needs: [audit]
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-      id-token: write
+      contents: read
 
     steps:
       - name: Checkout
@@ -71,11 +68,39 @@ jobs:
       - name: Check pre-commit hook
         run: pnpm exec sh scripts/check-pre-commit.sh
 
+  release:
+    name: Publish to npm
+    needs: [build]
+    runs-on: ubuntu-latest
+    # A person approves each run of this job, and only main can deploy to the environment.
+    environment: npm
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write # npm trusted publishing, so there is no npm token
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup PNPM
+        run: corepack enable
+
+      - name: Setup NodeJs
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          # No cache: a job without publish rights could have written it.
+          package-manager-cache: false
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
       - name: Release
         run: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Only for the first publish under the new name: npm accepts a trusted publisher for an existing package only.
-          # Remove both lines and the secret after it.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
