@@ -114,7 +114,13 @@ describe('typescript.utils', () => {
     })
 
     it('skips empty mappings and keeps the first target for duplicate normalized aliases', () => {
-      expect(normalizeAliasPaths(cwd, { '#app/*': ['app/*'], '#app/': ['other/'], '#empty': [] })).toEqual({
+      expect(
+        normalizeAliasPaths(cwd, {
+          '#app/*': ['app/*'],
+          '#app/': ['other/'],
+          '#empty': [],
+        })
+      ).toEqual({
         '#app/': path.join(cwd, 'app/'),
       })
     })

@@ -36,7 +36,15 @@ ruleTester.run('no-class-comparison', noClassComparisonRule, {
     },
     {
       code: 'class Base {}; class Foo extends Base {}; function compare() { class Base {}; const item = new Foo(); return item == null; }',
-      options: [{ suggestions: { Base: { '==': 'Use Base.equals().' } } }],
+      options: [
+        {
+          suggestions: {
+            Base: {
+              '==': 'Use Base.equals().',
+            },
+          },
+        },
+      ],
       errors: ['Comparison operator "==" is not allowed here. Use Base.equals().'],
     },
     {
@@ -45,7 +53,18 @@ ruleTester.run('no-class-comparison', noClassComparisonRule, {
     },
     {
       code: 'class Other {}; class Foo {}; const item = new Foo(); item == null;',
-      options: [{ suggestions: { Other: { '==': 'Wrong class.' }, Foo: { '==': 'Use Foo.equals().' } } }],
+      options: [
+        {
+          suggestions: {
+            Other: {
+              '==': 'Wrong class.',
+            },
+            Foo: {
+              '==': 'Use Foo.equals().',
+            },
+          },
+        },
+      ],
       errors: ['Comparison operator "==" is not allowed here. Use Foo.equals().'],
     },
     {

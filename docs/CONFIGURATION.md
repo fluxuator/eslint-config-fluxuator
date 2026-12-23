@@ -120,6 +120,7 @@ export default [...fluxuatorConfig, ...a11yConfig]
 
 This config also ships a small set of custom rules, in addition to the ones provided by third-party plugins.
 
+- [`fluxuator/expand-objects`](../lib/plugins/rules/expand-objects.md) - registered but **not** enabled by default. Puts each property of long and nested objects on its own line. Fixable, works together with Prettier.
 - [`fluxuator/no-class-comparison`](../lib/plugins/rules/no-class-comparison.md) - enabled by default in `.`, `./node` and `./react`. Disallows comparing class instances with comparison operators and suggests alternative ways to compare them (e.g. an `.equals()` method).
 - [`fluxuator/restrict-import-paths`](../lib/plugins/rules/restrict-import-paths.md) - registered but **not** enabled by default, and not currently exposed via a standalone export. Restricts import paths to a certain depth and suggests the aliased path instead (or vice versa), resolving path aliases from your project's `tsconfig.json`.
 

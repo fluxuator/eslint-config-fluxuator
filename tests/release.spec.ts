@@ -15,7 +15,10 @@ it('generates release notes with the configured Conventional Commits preset', as
     options: { repositoryUrl: packageJson.repository.url },
     commits: [{ hash: '1234567890abcdef', message: 'fix: release regression' }],
     lastRelease: { gitTag: '4.2.1' },
-    nextRelease: { gitTag: '4.2.2', version: '4.2.2' },
+    nextRelease: {
+      gitTag: '4.2.2',
+      version: '4.2.2',
+    },
     logger: { log() {} },
   })
 

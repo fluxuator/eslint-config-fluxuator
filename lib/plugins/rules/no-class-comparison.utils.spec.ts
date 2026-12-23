@@ -16,26 +16,42 @@ describe('no-class-comparison.utils', () => {
         // Override fallback suggestions
         {
           operator: '==',
-          suggestions: { '*': { '==': 'Use equal' } },
+          suggestions: {
+            '*': {
+              '==': 'Use equal',
+            },
+          },
           expected: ' Use equal',
         },
         // Make sure that other suggestions are not affected
         {
           operator: '===',
-          suggestions: { '*': { '==': 'Use equal' } },
+          suggestions: {
+            '*': {
+              '==': 'Use equal',
+            },
+          },
           expected: ' Create and use `equals` class methods instead.',
         },
         // Custom class suggestions
         {
           operator: '==',
-          suggestions: { Foo: { '==': 'Use Foo.equals()' } },
+          suggestions: {
+            Foo: {
+              '==': 'Use Foo.equals()',
+            },
+          },
           classNames: ['Foo'],
           expected: ' Use Foo.equals()',
         },
         // Custom class suggestions with fallback when an operator is not found
         {
           operator: '!==',
-          suggestions: { Foo: { '!==': 'Use Foo.equals()' } },
+          suggestions: {
+            Foo: {
+              '!==': 'Use Foo.equals()',
+            },
+          },
           classNames: ['Boo'],
           expected: ' Create and use `notEquals` class methods instead.',
         },
@@ -45,8 +61,12 @@ describe('no-class-comparison.utils', () => {
         {
           operator: '==',
           suggestions: {
-            B: { '==': 'Use B.equals()' },
-            C: { '==': 'Use C.equals()' },
+            B: {
+              '==': 'Use B.equals()',
+            },
+            C: {
+              '==': 'Use C.equals()',
+            },
           },
           classNames: ['A', 'B', 'C'],
           expected: ' Use B.equals()',
