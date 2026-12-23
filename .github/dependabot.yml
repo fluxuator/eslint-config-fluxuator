@@ -26,5 +26,3 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
-      - dependency-name: conventional-changelog-conventionalcommits
-        update-types: ["version-update:semver-major"]
