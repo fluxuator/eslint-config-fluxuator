@@ -124,6 +124,7 @@
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-testing-library": "7.16.3",
+    "fast-check": "5.0.1",
     "husky": "9.1.7",
     "jiti": "2.7.0",
     "lint-staged": "17.7.0",
@@ -224,8 +225,20 @@
           "preset": "conventionalcommits"
         }
       ],
-      "@semantic-release/npm",
-      "@semantic-release/github"
+      [
+        "@semantic-release/npm",
+        {
+          "tarballDir": "release"
+        }
+      ],
+      [
+        "@semantic-release/github",
+        {
+          "assets": [
+            "release/*.tgz"
+          ]
+        }
+      ]
     ]
   },
   "packageManager": "pnpm@11.18.0"

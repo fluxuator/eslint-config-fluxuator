@@ -5,6 +5,7 @@
 Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projects using JavaScript or TypeScript.
 
 [![Build status](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml/badge.svg?branch=main)](https://github.com/fluxuator/eslint-config-fluxuator/actions/workflows/prod-ci-cd.yml)
+[![codecov](https://codecov.io/github/fluxuator/eslint-config-fluxuator/graph/badge.svg)](https://codecov.io/github/fluxuator/eslint-config-fluxuator)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxuator/eslint-config-fluxuator/badge)](https://securityscorecards.dev/viewer/?uri=github.com/fluxuator/eslint-config-fluxuator)
 [![Latest release](https://img.shields.io/github/v/release/fluxuator/eslint-config-fluxuator)](https://github.com/fluxuator/eslint-config-fluxuator/releases/latest)
 [![ESLint](https://img.shields.io/badge/ESLint-9%20%7C%2010-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)

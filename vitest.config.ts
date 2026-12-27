@@ -10,7 +10,7 @@ export default defineConfig({
       // Include library files even when no test imports them.
       include: ['lib/**/*.js'],
       exclude: ['**/*.spec.{js,ts}', '**/*.eslint-spec.ts', '**/__fixtures__/**'],
-      reporter: ['text-summary'],
+      reporter: ['text-summary', 'lcov'],
       thresholds: {
         statements: 98,
         branches: 93,

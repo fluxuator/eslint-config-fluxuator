@@ -1,3 +1,6 @@
+import * as fc from 'fast-check'
+import path from 'node:path'
+
 import { getPathsDepthDiff, getRelativePath } from './path.utils.js'
 
 describe('path.utils', () => {
@@ -71,5 +74,37 @@ describe('path.utils', () => {
 
       expect(result).toBe(expected)
     })
+  })
+})
+
+describe('path.utils properties', () => {
+  // Dots are frequent on purpose: `.env` and `...` are names, not relative path markers
+  const segment = fc.stringMatching(/^[a-z.]{1,4}$/).filter((name) => name !== '.' && name !== '..')
+  const segments = fc.array(segment, { maxLength: 4 })
+  const toPath = (...parts: string[]) => path.resolve('/', ...parts)
+
+  it('returns a relative specifier that resolves back to the target', async () => {
+    await fc.assert(
+      fc.property(segments, segment, segments, (sourceDir, fileName, target) => {
+        const sourcePath = toPath(...sourceDir, fileName)
+        const result = getRelativePath(sourcePath, toPath(...target))
+
+        expect(result).toMatch(/^\.\.?(\/|$)/)
+        expect(path.resolve(path.dirname(sourcePath), result)).toBe(toPath(...target))
+      })
+    )
+  })
+
+  it('counts the directories between the current file and the closest common one', async () => {
+    await fc.assert(
+      fc.property(segments, segments, segments, segment, (common, currentOnly, importedOnly, fileName) => {
+        // Otherwise the two paths share more than `common`
+        fc.pre(currentOnly.length === 0 || currentOnly[0] !== importedOnly[0])
+
+        const currentFile = toPath(...common, ...currentOnly, fileName)
+
+        expect(getPathsDepthDiff(currentFile, toPath(...common, ...importedOnly))).toBe(currentOnly.length)
+      })
+    )
   })
 })
