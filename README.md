@@ -8,14 +8,12 @@ Shareable [ESLint](https://eslint.org) flat configs for Node.js and React projec
 [![codecov](https://codecov.io/github/fluxuator/eslint-config-fluxuator/graph/badge.svg)](https://codecov.io/github/fluxuator/eslint-config-fluxuator)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxuator/eslint-config-fluxuator/badge)](https://securityscorecards.dev/viewer/?uri=github.com/fluxuator/eslint-config-fluxuator)
 [![Latest release](https://img.shields.io/github/v/release/fluxuator/eslint-config-fluxuator)](https://github.com/fluxuator/eslint-config-fluxuator/releases/latest)
-
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)\
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2024-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![ESLint](https://img.shields.io/badge/ESLint-9%20%7C%2010-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5%20%7C%206-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Prettier](https://img.shields.io/badge/Prettier-3-F7B93E?logo=prettier&logoColor=black)](https://prettier.io)
 [![ESM only](https://img.shields.io/badge/module-ESM%20only-F7DF1E?logo=javascript&logoColor=black)](https://nodejs.org/api/esm.html)
-
-[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
 ## Documentation
 
