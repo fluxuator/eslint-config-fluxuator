@@ -8,7 +8,10 @@ it('generates release notes with the configured Conventional Commits preset', as
     (plugin) => Array.isArray(plugin) && plugin[0] === '@semantic-release/release-notes-generator'
   )?.[1]
 
-  assert.ok(config && typeof config === 'object', 'Expected a release notes generator config in package.json')
+  assert.ok(
+    config && typeof config === 'object' && 'preset' in config,
+    'Expected a release notes generator config in package.json'
+  )
 
   const notes = await generateNotes(config, {
     cwd: process.cwd(),
