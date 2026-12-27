@@ -1,7 +1,7 @@
 import { findSuggestion } from './no-class-comparison.utils.js'
 
 describe('no-class-comparison.utils', () => {
-  describe('findSuggestion', () => {
+  describe(findSuggestion, () => {
     describe('it should return a suggestion or empty string', () => {
       const dataset = [
         // Default suggestions (returns empty string if not found)
