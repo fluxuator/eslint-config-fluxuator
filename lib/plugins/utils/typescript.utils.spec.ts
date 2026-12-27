@@ -15,7 +15,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 describe('typescript.utils', () => {
-  describe('resolveTsConfigPath', () => {
+  describe(resolveTsConfigPath, () => {
     const basePath = path.resolve(__dirname, '../__fixtures__')
 
     it('should return the path to the tsconfig.json file', () => {
@@ -39,7 +39,7 @@ describe('typescript.utils', () => {
     })
   })
 
-  describe('getTsConfig', () => {
+  describe(getTsConfig, () => {
     const cwd = path.resolve(__dirname, '../__fixtures__')
 
     describe('should return the path aliases from the tsconfig.json file', () => {
@@ -106,7 +106,7 @@ describe('typescript.utils', () => {
     })
   })
 
-  describe('normalizeAliasPaths', () => {
+  describe(normalizeAliasPaths, () => {
     const cwd = path.resolve(__dirname, '../__fixtures__')
 
     it('preserves the absence of path mappings', () => {
@@ -159,7 +159,7 @@ describe('typescript.utils', () => {
     })
   })
 
-  describe('isPathAlias', () => {
+  describe(isPathAlias, () => {
     const aliases = {
       '@app': ['./src/app'],
       '#foo': ['./src/foo'],
@@ -193,7 +193,7 @@ describe('typescript.utils', () => {
     })
   })
 
-  describe('resolvePathByAlias', () => {
+  describe(resolvePathByAlias, () => {
     const aliases = {
       '@app': ['./src/app'],
     }
@@ -254,7 +254,7 @@ describe('typescript.utils', () => {
     })
   })
 
-  describe('resolveAliasByPath', () => {
+  describe(resolveAliasByPath, () => {
     describe('should resolve path by the`@app` alias', () => {
       const aliases = {
         '@app/': './src/app',

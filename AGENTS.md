@@ -19,7 +19,7 @@
   `make lint-staged` wrap the corresponding pnpm commands.
 - Keep published runtime entry points in JavaScript. `pnpm build:types` generates declarations in `dist/types`, and npm builds them again before packing the package.
 - `pnpm lint:config-inspector` opens the inspector. Validate changes to `eslint.config-inspector.ts` with `pnpm lint:config-inspector:build`, which builds into `public/`. The inspector composes the optional configs and uses Jest 30 settings without installing Jest.
-- Pre-commit runs `lint-staged` to fix staged JavaScript and TypeScript with ESLint and format other staged files with Prettier. The `commit-msg` hook uses `.commitlintrc.ts` to enforce Conventional Commits. GitHub releases use semantic-release on `main`. Follow `package.json#release.plugins` when choosing commit types and scopes because they affect versioning, including patch releases for `chore(deps)`.
+- Pre-commit runs `lint-staged` to fix staged JavaScript and TypeScript with ESLint and format other staged files with Prettier. The `commit-msg` hook uses `.commitlintrc.ts` to enforce Conventional Commits. GitHub releases use semantic-release on `main`. Follow `package.json#release.plugins` when choosing commit types and scopes because they affect versioning, including patch releases for `chore(deps)`. A new or newly enabled lint rule is `feat(rule):` and releases a patch.
 
 ## Agent workflow
 

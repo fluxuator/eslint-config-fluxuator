@@ -1,7 +1,7 @@
 import { getPathsDepthDiff, getRelativePath } from './path.utils.js'
 
 describe('path.utils', () => {
-  describe('getRelativePath', () => {
+  describe(getRelativePath, () => {
     const dataset = [
       {
         sourcePath: './index.ts',
@@ -37,7 +37,7 @@ describe('path.utils', () => {
     })
   })
 
-  describe('getPathsDepthDiff', () => {
+  describe(getPathsDepthDiff, () => {
     const dataset = [
       {
         currentFile: './index.ts',
