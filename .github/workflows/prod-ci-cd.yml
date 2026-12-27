@@ -1,4 +1,4 @@
-name: Production CI/CD
+name: Release
 
 on:
   workflow_dispatch:
@@ -31,6 +31,7 @@ jobs:
         run: pnpm audit
 
   build:
+    name: Checks
     needs: [audit]
     runs-on: ubuntu-latest
     permissions:
@@ -79,7 +80,7 @@ jobs:
         run: pnpm exec sh scripts/check-pre-commit.sh
 
   release:
-    name: Publish to npm
+    name: Publish release
     needs: [build]
     runs-on: ubuntu-latest
     # A person approves each run of this job, and only main can deploy to the environment.
