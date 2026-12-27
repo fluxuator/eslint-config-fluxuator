@@ -194,6 +194,15 @@
           "preset": "conventionalcommits",
           "releaseRules": [
             {
+              "breaking": true,
+              "release": "major"
+            },
+            {
+              "type": "feat",
+              "scope": "rule",
+              "release": "patch"
+            },
+            {
               "type": "refactor",
               "release": "minor"
             },
