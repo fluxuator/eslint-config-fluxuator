@@ -3,9 +3,10 @@ saveExact: true
 
 minimumReleaseAge: 10080 # 7 days
 
+# Remove once these versions are more than 7 days old.
 minimumReleaseAgeExclude:
-  - minimatch
-  - "@isaacs/nonrecursive-glob-match"
+  - "minimatch@11.0.31"
+  - "@isaacs/nonrecursive-glob-match@1.1.14"
 
 allowBuilds:
   esbuild: false
