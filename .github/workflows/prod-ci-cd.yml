@@ -81,9 +81,9 @@ jobs:
 
   release:
     name: Publish release
-    needs: [build]
+    needs: [audit, build]
     runs-on: ubuntu-latest
-    # A person approves each run of this job, and only main can deploy to the environment.
+    # Only main can deploy to the environment.
     environment: npm
     permissions:
       contents: write
