@@ -81,7 +81,7 @@ jobs:
 
   release:
     name: Publish release
-    needs: [build]
+    needs: [audit, build]
     runs-on: ubuntu-latest
     # Only main can deploy to the environment.
     environment: npm
